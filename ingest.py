@@ -87,23 +87,24 @@ def save_db(youtube_id, title, chunks, embeddings):
                 start_second = chunk['start_second']
                 
                 cursor.execute('INSERT INTO chunks (podcast_id, content, start_second, embedding) VALUES (%s, %s, %s, %s)', (podcast_id, content, start_second, emb))
-                
-        
-        
+
+def run_ingestion(video: str, title: str):
+    video_id = extract_id(video)
+    
+    if video_id:
+        transcription = get_transcription(video_id)
+
+    chunks = create_chuks(transcription)
+    embeddings = generate_embeddings(chunks)
+    save_db(video_id, title, chunks, embeddings)
+    
+
+
 # ''' Entry point ''' #
+      
+if __name__ == "__main__":
 
-video = input('Enter a video URL: ')
-title = input('Enter the title: ')
-
-for letter in title:
-    if letter == '&':
-        letter.replace('&', 'and')
-
-video_id = extract_id(video)
-
-if video_id:
-    transcription = get_transcription(video_id)
-
-chunks = create_chuks(transcription)
-embeddings = generate_embeddings(chunks)
-save_db(video_id, title, chunks, embeddings)
+    video = input('Enter a video URL: ')
+    title = input('Enter the title: ')
+    
+    run_ingestion(video, title)
