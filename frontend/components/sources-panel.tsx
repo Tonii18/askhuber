@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { EpisodeCard } from "@/components/episode-card";
 import { SourceList } from "@/components/source-list";
 import { TimelineStrip } from "@/components/timeline-strip";
-import { citationKey, groupByEpisode } from "@/lib/citations";
+import { citationKey, groupByEpisode, type Episode } from "@/lib/citations";
 import type { Source } from "@/types/api";
 
 const EXPAND_MS = 300;
@@ -61,6 +62,27 @@ export function SourcesPanel({ sources, citedKeys }: SourcesPanelProps) {
 
   const listProps = { episodeNumbers, activeUrl };
 
+  function renderCards(episodes: Episode[], highlighted: boolean) {
+    return (
+      <ul className="flex flex-col gap-3">
+        {episodes.map((episode, index) => (
+          <li
+            key={episode.id}
+            className="animate-enter"
+            style={{ animationDelay: `${120 + index * 70}ms` }}
+          >
+            <EpisodeCard
+              episode={episode}
+              number={episodeNumbers.get(episode.id)}
+              cited={highlighted}
+              activeUrl={activeUrl}
+            />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
   return (
     <div ref={panelRef} className="flex flex-col gap-5">
       <h3 className="-mb-2 text-sm font-semibold">
@@ -76,7 +98,7 @@ export function SourcesPanel({ sources, citedKeys }: SourcesPanelProps) {
 
       {collapsible ? (
         <>
-          <SourceList {...listProps} episodes={cited} highlighted />
+          {renderCards(cited, true)}
           {otherCount > 0 && (
             <div className="border-t border-line pt-4">
               <button
@@ -113,7 +135,7 @@ export function SourcesPanel({ sources, citedKeys }: SourcesPanelProps) {
           )}
         </>
       ) : (
-        <SourceList {...listProps} episodes={all} />
+        renderCards(all, false)
       )}
     </div>
   );
