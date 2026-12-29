@@ -1,4 +1,5 @@
 import re
+import time
 from google.genai import types
 from dotenv import load_dotenv
 import youtube_transcript_api
@@ -63,6 +64,9 @@ def generate_embeddings(chunks):
     batch_size = 100
 
     for i in range(0, len(texts), batch_size):
+        if i > 0:
+            time.sleep(61)
+
         batch = texts[i : i + batch_size]
 
         result = client.models.embed_content(
