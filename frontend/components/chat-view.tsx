@@ -83,6 +83,19 @@ export function ChatView() {
 
   return (
     <div className="flex flex-col gap-10">
+      {state.status === "idle" && (
+        <section className="animate-enter">
+          <h2 className="max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
+            Ask questions about the Huberman Lab podcast
+          </h2>
+          <p className="mt-4 max-w-[62ch] text-[1.0625rem] leading-7 text-muted">
+            AskHuber answers from the transcripts of neuroscientist Andrew Huberman&apos;s YouTube
+            podcast. Each answer links to the exact moment in the episode, so you can hear it for
+            yourself. Only episodes added to the library so far can be searched.
+          </p>
+        </section>
+      )}
+
       <div>
         <form
           onSubmit={handleSubmit}
