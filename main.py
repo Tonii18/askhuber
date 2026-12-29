@@ -13,6 +13,7 @@ env_secret_key = os.getenv('SECRET_KEY')
 
 origins = [
     "http://localhost:3000",
+    "https://askhuber.vercel.app"
 ]
 
 app.add_middleware(
