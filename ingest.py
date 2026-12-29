@@ -60,16 +60,23 @@ def create_chuks(transcription):
 def generate_embeddings(chunks):
     vectors = []
     texts = [c["content"] for c in chunks]
-    
-    result = client.models.embed_content(
-        model='gemini-embedding-001',
-        contents=texts,
-        config=types.EmbedContentConfig(output_dimensionality=768, task_type="RETRIEVAL_DOCUMENT")
-    )
-    
-    for emb in result.embeddings:
-        vectors.append(emb.values)
-    
+    batch_size = 100
+
+    for i in range(0, len(texts), batch_size):
+        batch = texts[i : i + batch_size]
+
+        result = client.models.embed_content(
+            model='gemini-embedding-001',
+            contents=batch,
+            config=types.EmbedContentConfig(
+                output_dimensionality=768,
+                task_type="RETRIEVAL_DOCUMENT"
+            )
+        )
+
+        for emb in result.embeddings:
+            vectors.append(emb.values)
+
     return vectors
 
 # Save data in the database
