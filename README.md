@@ -249,7 +249,7 @@ certbot --nginx -d 79.143.93.74.sslip.io
 
 ## System architecture diagram
 
-![Diagram: How AskHuber answers a question: ingestion and similarity search (system architecture · ingestion phase and query phase)](images/chart-ef9eb98331dea4b2.png)
+![RAG System Architecture](RAG-architecture.jpeg)
 
 *The text below describes the image above and may be incomplete or inexact.*
 
@@ -276,5 +276,3 @@ certbot --nginx -d 79.143.93.74.sslip.io
 + Build LLM Prompt → Generate Final Answer
 
 The ingestion phase turns each podcast’s audio into vectors stored in the database; the query phase vectorizes the user’s question, retrieves the most similar chunks and builds the final answer with the LLM.
-
-![RAG System Architecture](RAG-architecture.png)
